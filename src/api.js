@@ -1,12 +1,16 @@
 import axios from "axios";
 
+// =====================================
+// API CONFIGURATION
+// =====================================
+
 const API = axios.create({
 
     baseURL:
         process.env.REACT_APP_API_URL ||
         "http://localhost:8080/api",
 
-    timeout: 20000
+    timeout: 30000
 
 });
 
@@ -21,8 +25,13 @@ const publicAuthPaths = [
     "/auth/reset-password"
 ];
 
-const isPublicAuthRequest = (url = "") =>
-    publicAuthPaths.some(path => url.includes(path));
+const isPublicAuthRequest = (url = "") => {
+
+    return publicAuthPaths.some(path =>
+        url.includes(path)
+    );
+
+};
 
 // =====================================
 // REQUEST INTERCEPTOR
@@ -32,16 +41,24 @@ API.interceptors.request.use(
 
     (config) => {
 
-        const token = localStorage.getItem("car_rental_token");
+        const token = localStorage.getItem(
+            "car_rental_token"
+        );
 
-        if (token && !isPublicAuthRequest(config.url)) {
+        if (
+            token &&
+            !isPublicAuthRequest(config.url)
+        ) {
 
             config.headers = config.headers || {};
 
-            config.headers.Authorization = `Bearer ${token}`;
+            config.headers.Authorization =
+                `Bearer ${token}`;
+
         }
 
         return config;
+
     },
 
     (error) => Promise.reject(error)
@@ -58,7 +75,8 @@ API.interceptors.response.use(
 
     (error) => {
 
-        const requestUrl = error.config?.url || "";
+        const requestUrl =
+            error.config?.url || "";
 
         const isPublicRequest =
             isPublicAuthRequest(requestUrl);
@@ -68,11 +86,18 @@ API.interceptors.response.use(
             !isPublicRequest
         ) {
 
-            localStorage.removeItem("car_rental_token");
-            localStorage.removeItem("car_rental_user");
+            localStorage.removeItem(
+                "car_rental_token"
+            );
+
+            localStorage.removeItem(
+                "car_rental_user"
+            );
+
         }
 
         return Promise.reject(error);
+
     }
 
 );
@@ -86,10 +111,14 @@ export const errorMessage = (error) => {
     const data = error?.response?.data;
 
     if (data instanceof Blob) {
-        return error.message || "Something went wrong.";
+        return error.message ||
+            "Something went wrong.";
     }
 
-    if (typeof data === "string" && data.trim()) {
+    if (
+        typeof data === "string" &&
+        data.trim()
+    ) {
         return data;
     }
 
@@ -99,6 +128,7 @@ export const errorMessage = (error) => {
         error?.message ||
         "Something went wrong."
     );
+
 };
 
 export default API;
