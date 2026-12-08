@@ -4,11 +4,17 @@ import axios from "axios";
 // API CONFIGURATION
 // =====================================
 
+const API_BASE_URL =
+    process.env.REACT_APP_API_URL ||
+    (
+        process.env.NODE_ENV === "production"
+            ? "https://car-backend-z3b9.onrender.com/api"
+            : "http://localhost:8080/api"
+    );
+
 const API = axios.create({
 
-    baseURL:
-        process.env.REACT_APP_API_URL ||
-        "http://localhost:8080/api",
+    baseURL: API_BASE_URL,
 
     timeout: 30000
 
