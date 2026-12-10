@@ -1,0 +1,20 @@
+{
+  "short_name": "Velora",
+  "name": "Velora Premium Car Rental",
+  "icons": [
+    {
+      "src": "car192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "car512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#0a0c10",
+  "background_color": "#000000"
+}
